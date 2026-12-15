@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F9F7">
+
+    <title>ClassHub | Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <span>ClassHub</span>
+            </div>
+        </header>
+
+        <section class="auth-section">
+
+            <!-- LOGIN -->
+
+            <div class="auth-view active" id="loginView">
+
+                <div class="heading">
+                    <h1>Welcome back</h1>
+                    <p>Sign in to continue to your classroom.</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="field">
+                        <label for="loginEmail">Email address</label>
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <div class="label-row">
+                            <label for="loginPassword">Password</label>
+                            <button type="button" class="text-button" data-view="forgot">
+                                Forgot password?
+                            </button>
+                        </div>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-toggle="loginPassword"
+                                aria-label="Show password"
+                            >Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        Sign in
+                        <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="loginMessage" aria-live="polite"></p>
+
+                </form>
+
+                <div class="auth-switch">
+                    Don't have an account?
+                    <button type="button" class="text-button" data-view="signup">
+                        Create account
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- SIGNUP -->
+
+            <div class="auth-view" id="signupView">
+
+                <div class="heading">
+                    <h1>Create your account</h1>
+                    <p>Get started with your classroom community.</p>
+                </div>
+
+                <form id="signupForm">
+
+                    <div class="field">
+                        <label for="fullName">Full name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="signupEmail">Email address</label>
+                        <input
+                            type="email"
+                            id="signupEmail"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="signupPassword">Password</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="signupPassword"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-toggle="signupPassword"
+                                aria-label="Show password"
+                            >Show</button>
+                        </div>
+
+                        <small class="field-hint">Use at least 8 characters.</small>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        Create account
+                        <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="signupMessage" aria-live="polite"></p>
+
+                </form>
+
+                <div class="auth-switch">
+                    Already have an account?
+                    <button type="button" class="text-button" data-view="login">
+                        Sign in
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- FORGOT PASSWORD -->
+
+            <div class="auth-view" id="forgotView">
+
+                <div class="heading">
+                    <h1>Reset password</h1>
+                    <p>Enter your email address to request a password reset.</p>
+                </div>
+
+                <form id="forgotForm">
+
+                    <div class="field">
+                        <label for="resetEmail">Email address</label>
+                        <input
+                            type="email"
+                            id="resetEmail"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        Continue
+                        <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="forgotMessage" aria-live="polite"></p>
+
+                </form>
+
+                <div class="auth-switch">
+                    Remember your password?
+                    <button type="button" class="text-button" data-view="login">
+                        Back to sign in
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="app-footer">
+            <span>ClassHub</span>
+            <span>By Odyssey</span>
+        </footer>
+
+    </main>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
