@@ -1,70 +1,84 @@
 
-const views = document.querySelectorAll(".auth-view");
+document.addEventListener("DOMContentLoaded", () => {
 
-function showView(viewName) {
-    views.forEach(view => {
-        view.classList.toggle(
-            "active",
-            view.id === `${viewName}View`
-        );
+    // Switch between Login, Signup and Forgot Password
+    const views = document.querySelectorAll(".auth-view");
+
+    document.querySelectorAll("[data-view]").forEach(button => {
+        button.addEventListener("click", () => {
+            const target = button.dataset.view;
+
+            views.forEach(view => view.classList.remove("active"));
+
+            const selectedView = document.getElementById(target + "View");
+
+            if (selectedView) {
+                selectedView.classList.add("active");
+            }
+        });
     });
 
-    document.querySelectorAll(".form-message").forEach(message => {
-        message.textContent = "";
-        message.className = "form-message";
+    // Show / Hide password
+    document.querySelectorAll("[data-toggle]").forEach(button => {
+        button.addEventListener("click", () => {
+            const input = document.getElementById(button.dataset.toggle);
+
+            if (!input) return;
+
+            input.type = input.type === "password" ? "text" : "password";
+            button.textContent = input.type === "password" ? "Show" : "Hide";
+        });
     });
-}
 
-// Switch between login, signup and forgot password
-document.querySelectorAll("[data-view]").forEach(button => {
-    button.addEventListener("click", () => {
-        showView(button.dataset.view);
-    });
-});
+    // Login form
+    const loginForm = document.getElementById("loginForm");
 
-// Password visibility
-document.querySelectorAll("[data-toggle]").forEach(button => {
-    button.addEventListener("click", () => {
-        const input = document.getElementById(button.dataset.toggle);
-
-        const isPassword = input.type === "password";
-
-        input.type = isPassword ? "text" : "password";
-        button.textContent = isPassword ? "Hide" : "Show";
-        button.setAttribute(
-            "aria-label",
-            isPassword ? "Hide password" : "Show password"
-        );
-    });
-});
-
-// Temporary form handling until Clerk is connected
-function handleDemoForm(formId, messageId, message) {
-    const form = document.getElementById(formId);
-    const output = document.getElementById(messageId);
-
-    form.addEventListener("submit", event => {
+    loginForm.addEventListener("submit", event => {
         event.preventDefault();
 
-        output.textContent = message;
-        output.className = "form-message error";
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const message = document.getElementById("loginMessage");
+
+        if (!email || !password) {
+            message.textContent = "Please enter your email and password.";
+            return;
+        }
+
+        // Temporary demo login
+        localStorage.setItem(
+            "classhub_demo_name",
+            email.split("@")[0]
+        );
+
+        localStorage.setItem("classhub_demo_role", "student");
+        localStorage.setItem("classhub_logged_in", "true");
+
+        window.location.href = "dashboard.html";
     });
-}
 
-handleDemoForm(
-    "loginForm",
-    "loginMessage",
-    "Authentication is not connected yet. We'll set up your account securely next."
-);
+    // Signup form - temporary placeholder
+    const signupForm = document.getElementById("signupForm");
 
-handleDemoForm(
-    "signupForm",
-    "signupMessage",
-    "Account creation will be available once authentication is connected."
-);
+    signupForm.addEventListener("submit", event => {
+        event.preventDefault();
 
-handleDemoForm(
-    "forgotForm",
-    "forgotMessage",
-    "Password reset will be available once authentication is connected."
-);
+        const message = document.getElementById("signupMessage");
+
+        message.textContent =
+            "Account creation will be available after authentication is connected.";
+    });
+
+    // Forgot password - temporary placeholder
+    const forgotForm = document.getElementById("forgotForm");
+
+    forgotForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const message = document.getElementById("forgotMessage");
+
+        message.textContent =
+            "Password reset will be available after authentication is connected.";
+    });
+
+});

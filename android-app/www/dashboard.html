@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#167B50">
+  <title>ClassHub — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark">C</span>
+        <span>ClassHub<small>by Odyssey</small></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="navigation">
+        <button class="nav-link active" data-page="overview">
+          <span class="nav-icon">⌂</span> Overview
+        </button>
+        <button class="nav-link" data-page="classrooms">
+          <span class="nav-icon">▤</span> My classrooms
+        </button>
+        <button class="nav-link" data-page="timetable">
+          <span class="nav-icon">▦</span> Timetable
+        </button>
+        <button class="nav-link" data-page="updates">
+          <span class="nav-icon">◷</span> Updates
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="demo-switch">
+          <span class="demo-label">DEMO MODE</span>
+          <select id="roleSelect" aria-label="Demo role">
+            <option value="student">Demo Student</option>
+            <option value="cr">Demo CR</option>
+          </select>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar" id="sidebarAvatar">S</div>
+          <div class="profile-info">
+            <strong id="sidebarName">Student</strong>
+            <span id="sidebarRole">Student account</span>
+          </div>
+          <button class="icon-button" id="signOutBtn" title="Sign out">↗</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuBtn" aria-label="Open menu">☰</button>
+        <div>
+          <div class="breadcrumb">ClassHub <span>/</span> <strong id="pageBreadcrumb">Overview</strong></div>
+        </div>
+        <div class="topbar-right">
+          <span class="today-date" id="headerDate"></span>
+          <div class="avatar small-avatar" id="headerAvatar">S</div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- OVERVIEW -->
+        <section class="page active" id="page-overview">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR CLASSROOM SPACE</p>
+              <h1 id="welcomeHeading">Good to see you.</h1>
+              <p class="muted">Here's what's happening in your classrooms.</p>
+            </div>
+            <button class="primary-button cr-only" data-open="classroomModal">+ Create classroom</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon green">▤</span>
+              <div><p>My classrooms</p><strong id="statClassrooms">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon yellow">◷</span>
+              <div><p>Pending requests</p><strong id="statRequests">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon blue">▦</span>
+              <div><p>Today's classes</p><strong id="statToday">0</strong></div>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>My classrooms</h2>
+                  <p class="muted">Your connected classrooms</p>
+                </div>
+                <button class="text-button" data-go="classrooms">View all</button>
+              </div>
+              <div id="overviewClassrooms" class="classroom-list"></div>
+              <div class="empty-state compact" id="overviewClassroomsEmpty">
+                <span>▤</span>
+                <strong>No classrooms yet</strong>
+                <p>Join a classroom using an invitation code.</p>
+              </div>
+              <button class="secondary-button full-button" data-open="joinModal">+ Join a classroom</button>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Today's timetable</h2>
+                  <p class="muted" id="todayLabel">Your classes for today</p>
+                </div>
+                <button class="text-button" data-go="timetable">View timetable</button>
+              </div>
+              <div id="todaySchedule" class="today-schedule"></div>
+              <div class="empty-state compact" id="todayEmpty">
+                <span>☀</span>
+                <strong>No classes scheduled</strong>
+                <p>Enjoy your free time!</p>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel announcements-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Recent announcements</h2>
+                <p class="muted">Updates from your classrooms</p>
+              </div>
+              <button class="text-button" data-go="updates">View updates</button>
+            </div>
+            <div id="overviewAnnouncements" class="announcement-list"></div>
+            <div class="empty-state compact" id="overviewAnnouncementsEmpty">
+              <span>◷</span>
+              <strong>No announcements yet</strong>
+              <p>Classroom updates will appear here.</p>
+            </div>
+          </section>
+        </section>
+
+        <!-- CLASSROOMS -->
+        <section class="page" id="page-classrooms">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR LEARNING SPACES</p>
+              <h1>My classrooms</h1>
+              <p class="muted">Keep your classes and resources organised.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="secondary-button" data-open="joinModal">Join classroom</button>
+              <button class="primary-button cr-only" data-open="classroomModal">+ Create classroom</button>
+            </div>
+          </div>
+          <div id="classroomsGrid" class="classrooms-grid"></div>
+          <div class="empty-state" id="classroomsEmpty">
+            <span>▤</span>
+            <h3>No classrooms yet</h3>
+            <p>Join a classroom with an invitation code to get started.</p>
+            <button class="primary-button" data-open="joinModal">Join a classroom</button>
+          </div>
+        </section>
+
+        <!-- TIMETABLE -->
+        <section class="page" id="page-timetable">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR WEEK AT A GLANCE</p>
+              <h1>Timetable</h1>
+              <p class="muted">Your weekly class schedule, organised in one place.</p>
+            </div>
+            <button class="primary-button cr-only" data-open="scheduleModal">+ Add class</button>
+          </div>
+
+          <div class="timetable-toolbar panel">
+            <div class="week-controls">
+              <button class="icon-button" id="prevWeek" aria-label="Previous week">←</button>
+              <button class="secondary-button" id="todayWeek">Today</button>
+              <button class="icon-button" id="nextWeek" aria-label="Next week">→</button>
+              <strong id="weekRange">This week</strong>
+            </div>
+            <span class="muted toolbar-note">Monday – Saturday</span>
+          </div>
+
+          <div class="timetable-panel panel">
+            <div class="table-scroll">
+              <table class="timetable" id="timetableTable">
+                <thead id="timetableHead"></thead>
+                <tbody id="timetableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state compact" id="timetableEmpty">
+              <span>▦</span>
+              <strong>Your timetable is empty</strong>
+              <p id="timetableEmptyText">Your CR can add classes to the weekly schedule.</p>
+            </div>
+          </div>
+
+          <div class="schedule-legend">
+            <span><i class="legend-dot lecture"></i> Lecture</span>
+            <span><i class="legend-dot lab"></i> Lab</span>
+            <span><i class="legend-dot break"></i> Break</span>
+          </div>
+        </section>
+
+        <!-- UPDATES -->
+        <section class="page" id="page-updates">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">STAY INFORMED</p>
+              <h1>Updates</h1>
+              <p class="muted">Announcements shared by your classrooms.</p>
+            </div>
+            <button class="primary-button cr-only" data-open="announcementModal">+ Post announcement</button>
+          </div>
+          <div class="panel">
+            <div id="allAnnouncements" class="announcement-list"></div>
+            <div class="empty-state" id="updatesEmpty">
+              <span>◷</span>
+              <h3>No updates yet</h3>
+              <p>New classroom announcements will show up here.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- CREATE CLASSROOM MODAL -->
+  <div class="modal-backdrop" id="classroomModal">
+    <div class="modal">
+      <div class="modal-heading">
+        <div><p class="eyebrow">NEW CLASSROOM</p><h2>Create classroom</h2></div>
+        <button class="icon-button close-modal">×</button>
+      </div>
+      <form id="classroomForm">
+        <label>Classroom name<input name="name" required placeholder="e.g. BCA Semester 1"></label>
+        <label>Course / department<input name="course" required placeholder="e.g. Bachelor of Computer Applications"></label>
+        <label>Section (optional)<input name="section" placeholder="e.g. Section A"></label>
+        <div class="modal-actions"><button type="button" class="secondary-button close-modal">Cancel</button><button class="primary-button">Create classroom</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JOIN CLASSROOM MODAL -->
+  <div class="modal-backdrop" id="joinModal">
+    <div class="modal">
+      <div class="modal-heading">
+        <div><p class="eyebrow">JOIN A SPACE</p><h2>Join classroom</h2></div>
+        <button class="icon-button close-modal">×</button>
+      </div>
+      <form id="joinForm">
+        <label>Invitation code<input name="code" required maxlength="12" placeholder="Enter classroom code"></label>
+        <p class="form-hint">Your request will be sent to the classroom CR for approval.</p>
+        <div class="modal-actions"><button type="button" class="secondary-button close-modal">Cancel</button><button class="primary-button">Request access</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCHEDULE MODAL -->
+  <div class="modal-backdrop" id="scheduleModal">
+    <div class="modal">
+      <div class="modal-heading">
+        <div><p class="eyebrow">WEEKLY SCHEDULE</p><h2 id="scheduleModalTitle">Add a class</h2></div>
+        <button class="icon-button close-modal">×</button>
+      </div>
+      <form id="scheduleForm">
+        <input type="hidden" name="id">
+        <label>Subject / activity<input name="subject" required placeholder="e.g. Mathematics"></label>
+        <div class="form-row">
+          <label>Day<select name="day" required>
+            <option value="1">Monday</option><option value="2">Tuesday</option>
+            <option value="3">Wednesday</option><option value="4">Thursday</option>
+            <option value="5">Friday</option><option value="6">Saturday</option>
+          </select></label>
+          <label>Type<select name="type"><option value="lecture">Lecture</option><option value="lab">Lab</option><option value="break">Break</option></select></label>
+        </div>
+        <div class="form-row">
+          <label>Start time<input type="time" name="start" required></label>
+          <label>End time<input type="time" name="end" required></label>
+        </div>
+        <div id="classDetails">
+          <label>Faculty name<input name="faculty" placeholder="e.g. Dr. Sharma"></label>
+          <label>Room number<input name="room" placeholder="e.g. Room 204"></label>
+        </div>
+        <p class="form-hint">Break periods do not require faculty or room details.</p>
+        <div class="modal-actions">
+          <button type="button" class="danger-button hidden" id="deleteScheduleBtn">Delete</button>
+          <span class="modal-spacer"></span>
+          <button type="button" class="secondary-button close-modal">Cancel</button>
+          <button class="primary-button">Save schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENT MODAL -->
+  <div class="modal-backdrop" id="announcementModal">
+    <div class="modal">
+      <div class="modal-heading">
+        <div><p class="eyebrow">CLASSROOM UPDATE</p><h2>Post announcement</h2></div>
+        <button class="icon-button close-modal">×</button>
+      </div>
+      <form id="announcementForm">
+        <label>Announcement title<input name="title" required placeholder="e.g. Internal exam schedule"></label>
+        <label>Message<textarea name="body" rows="4" required placeholder="Write your announcement..."></textarea></label>
+        <label>Classroom<select name="classroom" id="announcementClassroom" required></select></label>
+        <div class="modal-actions"><button type="button" class="secondary-button close-modal">Cancel</button><button class="primary-button">Publish announcement</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
